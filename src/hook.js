@@ -5,7 +5,7 @@ const debug = (message) => {
 		process.stderr.write(`no-trace: ${message}\n`);
 };
 
-// Hook input arrives as JSON on stdin; anything unreadable means "do nothing".
+// Hook input arrives as JSON on stdin. Anything unreadable means "do nothing".
 function readInput() {
 	try {
 		return JSON.parse(readFileSync(0, "utf8"));

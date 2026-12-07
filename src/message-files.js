@@ -4,7 +4,7 @@ const path = require("node:path");
 const { debug } = require("./hook");
 const { maskHeredocBodies, scrubMessage } = require("./scrub");
 
-// Only subcommands that read a message or body from a file; `git grep -F` and `gh api -F` mean something else.
+// Only subcommands that read a message or body from a file. `git grep -F` and `gh api -F` mean something else.
 const FILE_ARG =
 	/\b(?:git\s+(?:-[cC]\s+\S+\s+|-\S+\s+)*(?:commit|tag|merge|notes|am|revert|cherry-pick)\b|gh\s+(?:pr|issue|release)\s+\S+|glab\s+(?:mr|issue|release)\s+\S+)[^;&|\n]*?\s(?:-F|--file|--body-file|--notes-file)(?:=|\s+)(?:"([^"]+)"|'([^']+)'|(\S+))/g;
 const CD_STEP =
@@ -13,7 +13,7 @@ const GIT_C =
 	/^git\s+(?:-c\s+\S+\s+|-\S+\s+)*?-C\s+(?:"([^"]+)"|'([^']+)'|(\S+))/;
 const MAX_BYTES = 256 * 1024;
 
-// A bare cd goes home; "-" and anything with shell expansion cannot be resolved without a shell.
+// A bare cd goes home. "-" and anything with shell expansion cannot be resolved without a shell.
 function resolveArg(raw, from) {
 	if (raw === undefined) return os.homedir();
 	if (raw === "-" || /[$`]/.test(raw)) return null;
