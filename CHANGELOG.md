@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2026-12-07
+
+- Codex support. The plugin ships `.codex-plugin/plugin.json`, which points Codex at its own hooks file. Codex ignores `if` filters, so with `hooks/hooks.json` every shell command started four PreToolUse and three PostToolUse hooks, and one `git commit` was checked three times. In Codex each event now has one handler, and the scripts check the command themselves.
+- In Codex, git, gh and glab commands and GitHub MCP calls are now cleaned before they run. Codex rejected the rewritten input without `permissionDecision: "allow"`, so commands were never rewritten and only the message-file scrub, the amend and the GitHub edit worked. The hook now adds `allow` to a rewrite in Codex only. Codex applies its approval policy and sandbox to the new command, the same as if the model had sent it. Output in Claude Code is unchanged.
+- Codex users upgrading from 0.1.3: run `/hooks` and trust the three new hooks. Until then Codex runs none of them, and `codex exec` gives no warning.
+
 ## 0.1.3 - 2026-09-24
 
 - Subject lines with a component prefix such as `ai-gateway:` or `claude-client:` are kept. Only the trailer keys tools use (`Claude-Session`, `AI-Assisted`, `X-AI-*`) are stripped.

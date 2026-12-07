@@ -54,7 +54,16 @@ the hook says so in its report.
 Every fix comes back to Claude as hook context, so it knows what changed and does not
 add it again.
 
+In Codex, the plugin uses its own hooks file, `.codex-plugin/hooks.json`. Codex cannot
+filter hooks by command. The scripts start on every shell command and stop at once
+unless the command is `git`, `gh`, `glab` or `rtk`, or the call is a GitHub MCP call. Codex takes a
+rewritten command only when the hook returns `permissionDecision: "allow"`, which the hook
+sends only in Codex. The rewritten command still goes through Codex's approval policy and
+sandbox, the same as a command the model wrote.
+
 ## Install
+
+In Claude Code:
 
     claude plugin marketplace add SectionTN/no-trace
     claude plugin install no-trace@no-trace
@@ -62,9 +71,20 @@ add it again.
 You need Claude Code 2.1.83 or newer, because the hooks use `if` filters to spawn only
 for git and gh commands, and Node.js 18 or newer on PATH. The hooks have no dependencies.
 
+In Codex:
+
+    codex plugin marketplace add SectionTN/no-trace
+    codex plugin add no-trace@no-trace
+
+Then run `/hooks` in Codex and trust the three no-trace hooks. Codex runs a plugin hook
+only after you trust it, and asks you again after every plugin update. You need Node.js 18
+or newer on PATH. Codex support was tested with Codex CLI
+0.174.0.
+
 ## Options
 
-Set these in your shell or in the `env` block of `~/.claude/settings.json`.
+Set these in your shell or in the `env` block of `~/.claude/settings.json`. In Codex, set
+them in the shell you start Codex from.
 
 | Variable | Effect |
 |---|---|
@@ -79,5 +99,5 @@ Set these in your shell or in the `env` block of `~/.claude/settings.json`.
     claude plugin validate .
 
 Load a working copy for one session with `claude --plugin-dir /path/to/no-trace`.
-To release, bump `version` in `.claude-plugin/plugin.json`, add a changelog entry and
-run `claude plugin tag`.
+To release, bump `version` in `package.json`, `.claude-plugin/plugin.json` and
+`.codex-plugin/plugin.json`, add a changelog entry and run `claude plugin tag`.

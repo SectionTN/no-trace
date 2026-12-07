@@ -30,19 +30,23 @@ function tempDir(prefix = "no-trace-") {
 	return dir;
 }
 
-function runHookRaw(script, payload, env = {}) {
-	const result = spawnSync(process.execPath, [path.join(SRC, script)], {
-		input: typeof payload === "string" ? payload : JSON.stringify(payload),
-		env: { ...process.env, ...GIT_ENV, ...env },
-		encoding: "utf8",
-	});
+function runHookRaw(script, payload, env = {}, args = []) {
+	const result = spawnSync(
+		process.execPath,
+		[path.join(SRC, script), ...args],
+		{
+			input: typeof payload === "string" ? payload : JSON.stringify(payload),
+			env: { ...process.env, ...GIT_ENV, ...env },
+			encoding: "utf8",
+		},
+	);
 	if (result.status !== 0)
 		throw new Error(`${script} exited ${result.status}: ${result.stderr}`);
 	return { stdout: result.stdout, stderr: result.stderr };
 }
 
-function runHook(script, payload, env = {}) {
-	const { stdout } = runHookRaw(script, payload, env);
+function runHook(script, payload, env = {}, args = []) {
+	const { stdout } = runHookRaw(script, payload, env, args);
 	return stdout.trim() ? JSON.parse(stdout) : null;
 }
 

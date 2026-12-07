@@ -1,0 +1,41 @@
+{
+	"description": "no-trace for Codex: one handler per event, and each script checks the command or tool itself because Codex has no if filters.",
+	"hooks": {
+		"SessionStart": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"${PLUGIN_ROOT}/src/session-start.js\"",
+						"timeout": 5,
+						"statusMessage": "Loading no-trace rules"
+					}
+				]
+			}
+		],
+		"PreToolUse": [
+			{
+				"matcher": "^Bash$|^mcp__.*(git|issue|pull_request|commit)",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"${PLUGIN_ROOT}/src/pre-tool-use.js\" codex",
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "^Bash$",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node \"${PLUGIN_ROOT}/src/post-tool-use.js\" codex",
+						"timeout": 30
+					}
+				]
+			}
+		]
+	}
+}

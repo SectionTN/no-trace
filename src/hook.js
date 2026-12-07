@@ -23,4 +23,10 @@ function emit(hookEventName, fields) {
 
 const options = () => ({ style: process.env.NO_TRACE_STYLE !== "0" });
 
-module.exports = { debug, readInput, emit, options };
+// Only the Codex hooks file passes "codex", and Codex hook input always carries turn_id.
+const isCodex = (input) =>
+	process.argv[2] === "codex" &&
+	typeof input?.turn_id === "string" &&
+	input.turn_id !== "";
+
+module.exports = { debug, readInput, emit, options, isCodex };

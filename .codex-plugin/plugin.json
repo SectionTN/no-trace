@@ -1,0 +1,24 @@
+{
+	"name": "no-trace",
+	"version": "0.2.0",
+	"description": "Keeps AI attribution and AI writing tells out of commits, PRs, issues and comments made through Codex.",
+	"author": {
+		"name": "Rayen Sbai",
+		"url": "https://github.com/SectionTN"
+	},
+	"homepage": "https://github.com/SectionTN/no-trace",
+	"repository": "https://github.com/SectionTN/no-trace",
+	"license": "MIT",
+	"keywords": [
+		"codex",
+		"codex-plugin",
+		"hooks",
+		"git",
+		"github",
+		"commits",
+		"pull-requests",
+		"co-authored-by",
+		"attribution"
+	],
+	"hooks": "./.codex-plugin/hooks.json"
+}
